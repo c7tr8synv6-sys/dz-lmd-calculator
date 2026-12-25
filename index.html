@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>حاسبة معدّل LMD — للطلبة الجزائريين</title>
+  <meta name="description" content="احسب معدّل كل مقياس، معدّل السداسي، الأرصدة المكتسبة، ونقطة الامتحان اللي تحتاجها باش تنجح. مجاني ويخدم بلا إنترنت.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <h1>🎓 حاسبة معدّل LMD</h1>
+    <p>للطلبة الجزائريين: معدّل المقياس، معدّل السداسي، الأرصدة،
+       ونقطة الامتحان اللي لازم تجيبها باش توصل لـ10/20.</p>
+  </header>
+
+  <main>
+    <section class="card summary" aria-live="polite">
+      <div class="stat">
+        <span class="stat-label">معدّل السداسي</span>
+        <span class="stat-value" id="semester-average">—</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">الأرصدة المكتسبة</span>
+        <span class="stat-value" id="credits">—</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">الحالة</span>
+        <span class="stat-value small" id="status">أدخل نقاطك</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="toolbar">
+        <h2>المقاييس</h2>
+        <div class="actions">
+          <button type="button" id="add-module">+ مقياس</button>
+          <button type="button" id="load-example" class="ghost">مثال: L1 إنجليزية S1</button>
+          <button type="button" id="export" class="ghost">تصدير</button>
+          <label class="ghost file-label">
+            استيراد
+            <input type="file" id="import" accept="application/json" hidden>
+          </label>
+          <button type="button" id="reset" class="ghost danger">مسح الكل</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>المقياس</th>
+              <th>المعامل</th>
+              <th>الأرصدة</th>
+              <th>نقطة TD /20</th>
+              <th>نقطة الامتحان /20</th>
+              <th>وزن TD %</th>
+              <th>المعدّل</th>
+              <th>الامتحان اللازم لـ10</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="modules"></tbody>
+        </table>
+      </div>
+
+      <p class="hint">
+        الوزن الشائع هو 40% للـTD و60% للامتحان. المقاييس ذات التقييم المستمر
+        100% (كيما بعض مقاييس القراءة والإعلام الآلي) ديرلها وزن TD = 100 وخلي
+        خانة الامتحان فارغة. نقاطك تتسجّل في متصفحك برك، ما تتبعث حتى لبلاصة.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>مشروع مفتوح المصدر برخصة MIT — المساهمات مرحّب بها.
+       القواعد قد تختلف بين الجامعات، تأكد دايماً من إدارة قسمك.</p>
+  </footer>
+
+  <script src="calc.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
